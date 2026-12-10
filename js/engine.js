@@ -76,8 +76,9 @@
   /* ---------- 封面 ---------- */
   function renderIntro() {
     const m = data.meta;
-    document.title = m.title.replace(/\n（.*?）/, "").replace(/\n/g, "");
-    el.brand.textContent = m.brand || "刊名";
+    document.title = m.title.replace(/\n/g, "");
+    el.brand.textContent = m.brand || "";
+    el.brand.hidden = !m.brand;
     // 标题里的换行符用来手动断行
     el.title.innerHTML = esc(m.title).replace(/\n/g, "<br>");
     el.dek.textContent = m.dek || "";
