@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>第三条路</title>
+  <meta name="description" content="一份关于罕见病科研里民间力量的交互式数据报道：医保目录、蔡磊模式、仇子龙事件与患者社群。">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" id="brand" href="./">刊名占位</a>
+    <button class="side" id="toplink" type="button">关于这组数据</button>
+  </header>
+
+  <main id="content">
+    <!-- 封面：标题、署名、开始阅读 -->
+    <section class="intro" id="intro" aria-labelledby="title">
+      <svg class="world" id="introWorld" aria-hidden="true" focusable="false"></svg>
+      <h1 id="title"></h1>
+      <p class="dek" id="dek"></p>
+      <p class="byline" id="byline"></p>
+      <div class="instructions">
+        <div class="card">
+          <span class="sample" id="introSample">文案为草稿 · 待审定</span>
+          <p id="prompt"></p>
+          <div class="choices" id="choices"></div>
+          <div class="select-hint" id="selectHint"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 分步旅程：全屏等距世界，右侧是数据面板，或叙事气泡 -->
+    <section class="stage" id="stage" aria-label="故事" hidden>
+      <svg class="world" id="storyWorld" aria-hidden="true" focusable="false"></svg>
+      <div class="bubbles" id="bubbles"></div>
+      <section class="panel" id="panel" aria-labelledby="panelTitle" hidden></section>
+    </section>
+
+    <div class="hud" id="hud" hidden>
+      <div class="badge btn" id="badge"></div>
+      <div class="switch" id="switch">
+        <div class="switch-label" id="switchLabel"></div>
+        <button class="btn ghost" id="switchBtn" type="button"></button>
+      </div>
+    </div>
+
+    <nav class="navbar" id="navbar" aria-label="故事导航" hidden>
+      <span class="counter c-left" id="counterLeft"></span>
+      <button class="btn ghost" id="tocBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="toc">章节</button>
+      <button class="btn nav" id="prevBtn" type="button"><span class="caret">‹</span><span>上一步</span></button>
+      <span class="counter c-mid" id="counterMid"></span>
+      <button class="btn nav" id="nextBtn" type="button"><span class="caret">›</span><span id="nextLabel">下一步</span></button>
+      <span class="h1">或使用方向键</span>
+      <span class="counter c-right" id="counterRight"></span>
+    </nav>
+
+    <!-- 章节目录 -->
+    <div class="toc" id="toc" role="dialog" aria-modal="true" aria-label="章节目录" hidden>
+      <div class="toc-card">
+        <button class="btn close" id="tocClose" type="button" aria-label="关闭目录">×</button>
+        <h2>目录</h2>
+        <ol id="tocList"></ol>
+      </div>
+    </div>
+
+    <!-- 抽屉：某一页的数据来源与口径 -->
+    <aside class="deep" id="deep" role="dialog" aria-modal="true" aria-labelledby="deepTitle" aria-hidden="true">
+      <button class="btn close" id="deepClose" type="button" aria-label="关闭">×</button>
+      <div id="deepBody"></div>
+    </aside>
+
+    <p class="sr-only" id="live" aria-live="polite"></p>
+
+    <!-- 片尾 -->
+    <section class="outro" id="outro" aria-labelledby="outroTitle" tabindex="-1"></section>
+  </main>
+
+  <!-- 普通脚本顺序加载，不使用模块与 fetch，双击 index.html 即可打开 -->
+  <script src="data/story.js"></script>
+  <script src="js/iso.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/engine.js"></script>
+</body>
+</html>

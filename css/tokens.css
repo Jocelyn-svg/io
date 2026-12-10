@@ -1,0 +1,51 @@
+/* 设计变量：数值实测自参考页，按本页用途重新命名 */
+:root {
+  --bg: #000000;
+  --ink: #f9f4ff;
+  --lavender: #d1c3e3;
+  --purple-light: #8b7e9c;
+  --purple-mid: #4c5c8f;
+  --purple-dark: #1e2978;
+  --deep-bg: #090d2e;
+  --yellow: #f7e3bd;
+  --yellow-mid: #f3d7a1;
+  --orange: #f0b49d;
+  --pink: #d6a3b0;
+  --focus: #ff533d;
+
+  --surface: rgba(249, 244, 255, 0.95);
+  --bar-bg: rgba(0, 0, 0, 0.75);
+
+  /* 参考页的 Canela 与 Atlas Grotesk 是商业字体，这里用系统字体做出同样的对比 */
+  --font-display: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", "Iowan Old Style", Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+
+  --fs-title: 80px;
+  --lh-title: 1.1;
+  --fs-body: 17px;
+  --lh-body: 1.7;
+  --fs-ui: 12px;
+
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --glow: 0 2px 16px 0 rgba(247, 227, 189, 0.5);
+  --glow-card: 0 2px 16px 0 rgba(249, 244, 255, 0.5);
+  --bar-h: 64px;
+  --deep-w: 450px;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* 动效开关：仅在系统允许动效时为 1s，否则所有时长缩短为约 1ms */
+  --1s: 1ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --1s: 1s;
+  }
+}
+
+@media (max-width: 899px) {
+  :root {
+    --fs-title: 40px;
+  }
+}
