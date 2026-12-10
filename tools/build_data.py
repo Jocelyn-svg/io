@@ -16,7 +16,7 @@ import sys
 RAW = pathlib.Path(sys.argv[1])
 OUT = pathlib.Path(sys.argv[2])
 
-DRAFT = "文案为草稿，待审定"
+
 CHAPTERS = [
     {"id": "open", "label": "开篇", "title": "罕见病的现实"},
     {"id": "c1", "label": "01", "title": "目录里的希望", "sub": "医保的缓慢推进"},
